@@ -1,0 +1,292 @@
+<p>
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+</p><style>         
+          table {
+              border: 1px solid #ccc; 
+              border-collapse: collapse; 
+              width: 100%; 
+              margin: 20px 0; 
+              background-color: #f9f9f9;
+          }
+          th, tr {
+            border-bottom: 1px solid #ccc; 
+            background-color: #fff;
+          }
+          th, td {
+              border: 1px solid #ccc; 
+              color: #333; 
+              padding: 12px;
+          }       
+        </style>
+
+
+<pre><code>    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+        padding-bottom: 100px; /* Ad ke liye space */
+    }
+
+    /* --- ADSTERRA BOTTOM LAYER STYLING --- */
+    .ad-bottom-container {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999; /* Sabse upar wali layer */
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 5px 0;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
+    }
+
+    .container {
+        width: 90%;
+        max-width: 500px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        animation: fadeIn 1.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-gif {
+        width: 100%;
+        max-width: 250px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        filter: drop-shadow(0 0 10px var(--primary-gold));
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        background: linear-gradient(to right, #fceabb, #f8b500);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        margin-bottom: 10px;
+    }
+
+    .greeting-sub {
+        font-style: italic;
+        font-weight: 300;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .input-group {
+        margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+        width: 80%;
+        padding: 12px;
+        border-radius: 25px;
+        border: 1px solid var(--primary-gold);
+        background: rgba(0, 0, 0, 0.3);
+        color: white;
+        text-align: center;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+        box-shadow: 0 0 10px var(--primary-gold);
+    }
+
+    button {
+        cursor: pointer;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 10px;
+    }
+
+    #generateBtn {
+        background: transparent;
+        color: var(--primary-gold);
+        border: 2px solid var(--primary-gold);
+    }
+
+    #generateBtn:hover {
+        background: var(--primary-gold);
+        color: #000;
+        box-shadow: 0 0 20px var(--primary-gold);
+        transform: scale(1.05);
+    }
+
+    #wishOutput {
+        margin-top: 25px;
+        padding: 15px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        display: none;
+        animation: zoomIn 0.5s ease;
+    }
+
+    @keyframes zoomIn {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    #shareBtn {
+        display: none;
+        background: #25D366;
+        color: white;
+        border: none;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    #shareBtn:hover {
+        background: #128C7E;
+        box-shadow: 0 0 15px #25D366;
+    }
+
+    .audio-controls {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 100;
+    }
+
+    .mute-btn {
+        background: var(--glass-bg);
+        border: 1px solid var(--primary-gold);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+&lt;/style&gt;
+</code></pre>
+<pre><code>&lt;div class="audio-controls"&gt;
+    &lt;button class="mute-btn" onclick="toggleMusic()" id="musicIcon"&gt;
+        &lt;i class="fas fa-volume-up"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;audio id="bgMusic" src="song.mp3" loop&gt;&lt;/audio&gt;
+
+&lt;div class="container"&gt;
+    &lt;img src="eid.gif" alt="Eid Mubarak" class="top-gif"&gt;
+    
+    &lt;h1&gt;🌙 Eid Mubarak!&lt;/h1&gt;
+    &lt;p class="greeting-sub"&gt;May this Eid bring joy, peace, and prosperity to all!&lt;/p&gt;
+
+    &lt;div class="input-group"&gt;
+        &lt;input type="text" id="userName" placeholder="Enter your name..." autocomplete="off"&gt;
+    &lt;/div&gt;
+
+    &lt;button id="generateBtn" onclick="generateWish()"&gt;Generate Eid Wish&lt;/button&gt;
+
+    &lt;div id="wishOutput"&gt;
+        &lt;p id="wishText"&gt;&lt;/p&gt;
+        &lt;button id="shareBtn" onclick="shareWhatsApp()"&gt;
+            &lt;i class="fab fa-whatsapp"&gt;&lt;/i&gt; Share on WhatsApp
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="ad-bottom-container"&gt;
+    &lt;script type="text/javascript"&gt;
+        atOptions = {
+            'key' : '059c7bdd57ee24f504f7cc069b19ab0d',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+        };
+    &lt;/script&gt;
+    &lt;script type="text/javascript" src="//www.effectivegatecpm.com/mfb5rnbryg/invoke.js"&gt;&lt;/script&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    const music = document.getElementById('bgMusic');
+    const musicIcon = document.getElementById('musicIcon');
+    let isPlaying = false;
+
+    window.addEventListener('load', () =&gt; {
+        music.volume = 0.5;
+        music.play().then(() =&gt; {
+            isPlaying = true;
+        }).catch(e =&gt; console.log("Autoplay blocked."));
+    });
+
+    function toggleMusic() {
+        if (isPlaying) {
+            music.pause();
+            musicIcon.innerHTML = '&lt;i class="fas fa-volume-mute"&gt;&lt;/i&gt;';
+        } else {
+            music.play();
+            musicIcon.innerHTML = '&lt;i class="fas fa-volume-up"&gt;&lt;/i&gt;';
+        }
+        isPlaying = !isPlaying;
+    }
+
+    function generateWish() {
+        const name = document.getElementById('userName').value.trim();
+        const outputDiv = document.getElementById('wishOutput');
+        const wishText = document.getElementById('wishText');
+        const shareBtn = document.getElementById('shareBtn');
+
+        if (name === "") {
+            alert("Please enter your name first!");
+            return;
+        }
+
+        // User click par naya tab khulega (Adsterra Direct Link)
+        window.open('https://www.effectivegatecpm.com/mfb5rnbryg?key=059c7bdd57ee24f504f7cc069b19ab0d', '_blank');
+
+        if(!isPlaying) toggleMusic();
+
+        const message = `Eid Mubarak from ${name}! 🌙✨ Wishing you happiness and blessings!`;
+        wishText.innerText = message;
+        
+        outputDiv.style.display = 'block';
+        shareBtn.style.display = 'flex';
+        
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function shareWhatsApp() {
+        const name = document.getElementById('userName').value;
+        const siteUrl = window.location.href;
+        const text = `Eid Mubarak from ${name}! 🌙✨ Wishing you happiness and blessings! \n\nCreate your own here: ${siteUrl}`;
+        const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+        
+        window.open(whatsappUrl, '_blank');
+    }
+&lt;/script&gt;
+</code></pre>
+
+
